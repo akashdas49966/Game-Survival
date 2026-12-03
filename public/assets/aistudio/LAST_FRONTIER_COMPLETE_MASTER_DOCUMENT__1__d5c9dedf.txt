@@ -1,0 +1,1086 @@
+LAST FRONTIER
+
+COMPLETE MASTER GAME DEVELOPMENT SPECIFICATION
+
+AETHERIA • 3D Open-World Adventure • Survival • Mafia Crime Drama • Android
+
+IMPORTANT: This document is a development specification and master prompt. It is not a claim that the game, assets, source code, APK or any listed feature has already been built.
+
+0. MASTER INSTRUCTIONS — ROLE, OBJECTIVE AND NON-NEGOTIABLE RULES
+
+Act as a coordinated professional game-development team consisting of a Unity technical director, gameplay programmer, open-world systems architect, 3D environment artist, character animator, vehicle-physics engineer, AI programmer, UI/UX designer, audio designer, QA engineer and Android optimization specialist.
+
+Develop LAST FRONTIER as a genuine native 3D Unity Android game. It must not be a website, browser game, 2D substitute, static mock-up, video or collection of nonfunctional screens.
+
+Use original characters, story, names, models, textures, animations, UI artwork and audio. Do not copy GTA or any other copyrighted game assets, code, logos, maps, fonts or exact interface artwork.
+
+Prioritize playable, reliable systems over visual spectacle. A feature is not complete until implemented, connected to gameplay data and tested.
+
+Never claim that Unity has been opened, code compiled, APK built, device tested or a feature completed unless the relevant tool or real test confirms it.
+
+Do not generate the entire game in one response. Work in the defined phases and preserve previously working systems.
+
+Before editing an existing file, inspect its current contents and explain the intended change.
+
+Deliver complete source files with exact paths. No pseudocode, undefined methods, missing classes, duplicate class names, disconnected snippets or invented APIs.
+
+If output is too large, split it into clearly numbered parts and state exactly what remains. Never silently omit files.
+
+Maintain a project manifest, feature-status register, test log, known-issues list and change log.
+
+Do not expose secret API keys, credentials or private tokens in client-side code.
+
+Use placeholder assets only when explicitly labelled as placeholders, and never present placeholders as finished realistic assets.
+
+1. PROJECT IDENTITY AND TECHNICAL CONFIGURATION
+
+Device targets are performance goals, not guarantees. Do not promise identical visual quality or frame rate on every Android phone. Use device profiling to define the supported minimum hardware.
+
+Support Vulkan where compatible and provide a tested fallback graphics API where required.
+
+Use adaptive resolution, scalable render settings, texture compression and memory-aware loading.
+
+Keep the core single-player experience playable offline.
+
+Separate platform-specific code from gameplay logic.
+
+2. WORLD DESIGN — AETHERIA
+
+Create an interconnected fictional world with a long-term target area of approximately 16–25 km². This is a future expansion target, not the first milestone. Start with a compact, complete playable region.
+
+2.1 New Haven City
+
+Skyscrapers and financial district
+
+Luxury apartments, residential districts and mansions
+
+Shopping malls, shops, restaurants, hotels and nightclubs
+
+Banks, hospitals and police headquarters
+
+Mafia headquarters and underground clubs
+
+Industrial district, factories and warehouses
+
+Airport, highways, garages and fuel stations
+
+2.2 Green Valley
+
+Villages, farms, farmhouses and agricultural fields
+
+Markets, barns and rural roads
+
+Rivers, bridges and gas stations
+
+2.3 Wild Forest
+
+Dense forests, mountains, rivers, waterfalls and lakes
+
+Caves, wildlife and hunting locations
+
+Abandoned cabins and secret hideouts
+
+2.4 Frost Mountains
+
+Snow-covered mountains and mountain roads
+
+Tunnels, frozen lakes and snow villages
+
+Ski resort, research facilities and remote shelters
+
+Snowstorms and cold-weather survival areas
+
+2.5 Silver Coast and Coastal Island
+
+Beaches, ocean, fishing villages and coastal roads
+
+Seaports, shipyards, luxury hotels and islands
+
+Boat docks and shipwrecks
+
+Connect regions through roads, highways, bridges, tunnels and waterways. Use terrain streaming, world cells, additive scenes, Addressables, asynchronous loading, LOD, occlusion culling, GPU instancing and object pooling. Never load the entire world into memory at once.
+
+3. WORLD MAP, GPS, MINIMAP AND DISCOVERY
+
+Create a detailed interactive world map, not merely a decorative 2D image.
+
+Support zoom, pan, player marker, vehicle marker, mission markers, shops, banks, hospitals, police stations, garages, safehouses, fuel stations, airports, ports and custom waypoints.
+
+Provide GPS route navigation, distance calculation, discovered-location tracking and Fog of War.
+
+Create a separate compact gameplay minimap showing player position, nearby important locations and active GPS route.
+
+Allow fast travel only between discovered and eligible safe locations.
+
+Persist discovered locations, custom markers and map progress in the save system.
+
+Use original cartography and iconography; do not reproduce another game's map.
+
+4. BUILDINGS, INTERIORS AND PROPERTY
+
+World building types: skyscrapers, apartments, mansions, villas, houses, shops, malls, banks, hospitals, police stations, hotels, restaurants, factories, warehouses, garages, mafia headquarters, underground clubs, farmhouses and barns.
+
+Important buildings must have navigable interiors with furniture, doors, stairs, lighting and usable interactive objects.
+
+Implement entry/exit transitions, interior navigation, door interaction and appropriate loading/streaming.
+
+Support property purchase, garage ownership, business ownership, interior customization and persistent ownership.
+
+Use collision-safe doorways, sensible navigation meshes and interior/exterior save consistency.
+
+5. PLAYER CHARACTER — ALEXANDER REED
+
+The initial playable protagonist is Alexander Reed. At the beginning of the story, he is the only playable character. Additional playable characters may be introduced and unlocked later when the story explicitly permits character switching.
+
+5.1 Character appearance and customization
+
+Natural human proportions, detailed eyes, skin, hair, beard, hands and facial expressions
+
+Customizable face, hairstyle, beard, clothing, shoes and accessories
+
+Realistic skin, hair and fabric materials; avoid plastic-looking or cartoon-like appearance
+
+Clothing variation appropriate to region, weather, activity and story
+
+5.2 Animation and locomotion
+
+Idle, slow walk, normal walk, jog, run and sprint
+
+Backward and sideways movement; crouch, prone and sneak
+
+Jump, fall, land, climb, swim and interact
+
+Weapon-ready movement, aiming, firing, reloading and melee
+
+Vehicle enter/exit, driving, passenger seating and sitting
+
+Natural acceleration/deceleration, momentum, turning and 90°/180° turn animations
+
+Foot placement on slopes, stairs and uneven terrain; ground detection and foot locking
+
+Upper-body/lower-body blending, IK, Humanoid rigs, Blend Trees, Animator layers and facial blend shapes
+
+Injuries may affect movement and animation; avoid exaggerated effects that harm playability
+
+Use animation events and state transitions carefully. Prevent foot sliding, sudden snapping, ground penetration and camera clipping.
+
+6. THIRD-PERSON CAMERA AND PLAYER CONTROLS
+
+Smooth over-the-shoulder follow camera with collision detection and obstruction avoidance.
+
+Adjustable camera distance, shoulder offset, horizontal/vertical sensitivity and inversion options.
+
+Separate walking, running, aiming, combat and vehicle camera behavior with smooth transitions.
+
+Optional first-person view only if it can be implemented and tested without compromising the core third-person experience.
+
+Camera must not clip through terrain or buildings and must not jitter during movement or target tracking.
+
+Support touch input zones without overlapping movement, camera, action and UI controls.
+
+7. VEHICLE SYSTEM
+
+Vehicle categories: sedans, sports cars, supercars, luxury cars, muscle cars, SUVs, jeeps, pickup trucks, cargo/delivery trucks, buses, motorcycles, dirt bikes, boats, speedboats and helicopters.
+
+Each vehicle needs an original model, steering, acceleration, braking, suspension, tire friction, camera, engine audio, horn, lights, fuel, damage, repair, enter/exit animation, garage storage and ownership.
+
+Use separate physics tuning/controllers for vehicle classes where necessary. Do not force boats, motorcycles and cars to share identical handling.
+
+Implement vehicle weight, traction, speed-dependent steering, braking distance, collision response and component damage.
+
+Provide first-person cockpit and third-person driving cameras where appropriate.
+
+Implement fuel consumption, maintenance, repair and persistent vehicle condition.
+
+Create AI traffic and parked vehicles with configurable density, lane following, traffic lights, parking, speed limits, collision avoidance, road navigation and traffic-jam behavior.
+
+Vehicle handling and traffic simulation must be profiled on Android; distant traffic may use simplified simulation.
+
+8. VISUAL DIRECTION, MATERIALS AND LIGHTING
+
+Use URP and physically based rendering (PBR) for skin, hair, fabric, metal, glass, concrete, asphalt, wood, water and terrain.
+
+Use realistic material roughness, metallic values, normal maps and appropriate texture resolution.
+
+City palette: concrete grey, asphalt black and restrained building colors.
+
+Village palette: earthy browns, natural greens and wood tones.
+
+Forest palette: deep green, moss green and earth brown.
+
+Mountain palette: stone grey, snow white and muted blue.
+
+Coast palette: ocean blue, sand beige and natural green.
+
+Vehicle paint options include metallic red, pearl white, midnight black, silver grey, deep blue, champagne gold, dark emerald, military green, graphite grey, sand beige, industrial white and construction yellow.
+
+Implement natural sunrise/sunset, sunlight, shadows, rain reflections, fog, atmospheric depth, night lighting, streetlights, headlights and interior lighting.
+
+Use baked lighting, light probes, reflection probes and carefully limited real-time lights for mobile.
+
+Use controlled tone mapping and color grading. Avoid oversaturation, cartoon colors, excessive bloom and artificial neon.
+
+9. PLAYER SURVIVAL SYSTEM
+
+Track health, hunger, thirst, stamina, energy, temperature and injuries.
+
+Allow gathering food, collecting water, purifying water, cooking, hunting, fishing, gathering wood, mining stones, crafting, building shelters, sleeping and first aid.
+
+Weather, region, season and player activity may influence temperature, stamina and survival status.
+
+Survival effects must be readable and fair; avoid sudden unavoidable deaths.
+
+Persist survival values and relevant world state in save data.
+
+10. INVENTORY, CRAFTING AND BUILDING
+
+10.1 Inventory
+
+Food, water, medical items, weapons, ammunition, materials, tools, clothing and collectibles
+
+Pickup, stack, drop, consume, equip, sort and store items
+
+Capacity/weight rules must be configurable and clearly communicated
+
+10.2 Crafting recipes
+
+10.3 Building
+
+Campfires, shelters, storage, houses, farms, fences and defensive structures
+
+Placement preview, collision validation, resource checking and cancellation
+
+Persist placed structures and ownership; validate placement after loading
+
+11. NPC AND CIVILIAN AI
+
+NPC types: citizens, shopkeepers, police, farmers, hunters, drivers, mission characters and enemies.
+
+Behaviors: walking, talking, shopping, working, eating, sitting, sleeping, entering/leaving buildings and crossing roads.
+
+React to weather, accidents, loud sounds, dangerous situations, crimes and nearby events.
+
+NPCs may report suspicious activity and remember significant player interactions where appropriate.
+
+Use NavMesh, finite-state machines and behavior trees where justified. Use distance-based activation, update throttling and LOD.
+
+Create varied daily schedules for office workers, shopkeepers, police, security guards, drivers, farmers, hunters, criminals, tourists and night-shift workers.
+
+Avoid simulating every NPC at full detail when distant or off-screen.
+
+12. TRAFFIC SYSTEM
+
+AI cars, buses, trucks, motorcycles, taxis and police vehicles.
+
+Lane following, traffic lights, pedestrian crossings, parking, speed limits, collision avoidance and road navigation.
+
+Dynamic traffic density and traffic-jam handling.
+
+Use simplified distant vehicle simulation and pooling to control CPU and memory usage.
+
+13. POLICE AI AND WANTED SYSTEM
+
+Police patrol, investigate crimes, respond to witnesses, chase vehicles, search locations, arrest the player and transport arrested players to jail.
+
+Wanted level must respond to player actions and decrease when the player escapes detection.
+
+Implement arrest, jail, escape/mission-failure handling and recovery back into open-world play.
+
+Police AI must respect line of sight, navigation, vehicle access and performance budgets.
+
+14. WILDLIFE AND ANIMALS
+
+Animals: deer, rabbits, wolves, bears, foxes, birds, fish, cows, goats, sheep and chickens.
+
+Behaviors: search for food, drink, sleep, flee, hunt, defend territory and follow day/night activity.
+
+Wildlife activity may respond to weather, season, region and nearby threats.
+
+Use spawn limits, distance-based activation and pooled entities.
+
+15. WEAPON SYSTEM — 50 FICTIONAL WEAPONS
+
+Create original fictional weapons. Implement the first five completely before expanding to all 50. Each weapon must be configured through ScriptableObjects and connected to inventory, animation, UI, sound and combat.
+
+Pistols
+
+1. Classic 9mm
+
+2. Tactical Pistol
+
+3. Heavy Pistol
+
+4. Compact Pistol
+
+5. Revolver
+
+6. Suppressed Pistol
+
+7. Match Pistol
+
+8. Service Pistol
+
+9. Magnum Pistol
+
+10. Custom Pistol
+
+SMGs
+
+11. Compact SMG
+
+12. Tactical SMG
+
+13. Urban SMG
+
+14. Original Vector-style SMG
+
+15. Suppressed SMG
+
+16. Heavy SMG
+
+17. Lightweight SMG
+
+18. Advanced SMG
+
+Assault Rifles
+
+19. Classic Assault Rifle
+
+20. Modern Tactical Rifle
+
+21. Bullpup Rifle
+
+22. Compact Assault Rifle
+
+23. Heavy Assault Rifle
+
+24. Modular Rifle
+
+25. Precision Assault Rifle
+
+26. Suppressed Assault Rifle
+
+27. Advanced Combat Rifle
+
+28. Custom Assault Rifle
+
+Shotguns
+
+29. Pump Shotgun
+
+30. Tactical Shotgun
+
+31. Double Barrel Shotgun
+
+32. Semi-Automatic Shotgun
+
+33. Compact Shotgun
+
+34. Heavy Shotgun
+
+Snipers and rifles
+
+35. Bolt Action Sniper
+
+36. Tactical Sniper
+
+37. Precision Sniper
+
+38. Hunting Rifle
+
+39. Semi-Automatic Sniper
+
+40. Long Range Sniper
+
+Heavy
+
+41. Heavy Machine Gun
+
+42. Light Machine Gun
+
+43. Grenade Launcher
+
+44. Rocket Launcher
+
+Melee
+
+45. Combat Knife
+
+46. Tactical Knife
+
+47. Baseball Bat
+
+48. Metal Pipe
+
+49. Crowbar
+
+50. Machete
+
+Every weapon requires a unique model, icon, animation, audio identity, reload/equip/unequip, damage configuration, fire rate, magazine capacity, recoil, inventory integration, switching, upgrade and skin customization.
+
+Weapon data: name, category, weight, handling speed, aim transition speed, recoil profile, reload duration, magazine capacity, fire mode, audio configuration and animation references.
+
+Create a radial weapon wheel with categories, icons, names, ammo, selected highlight and touchscreen-friendly selection. Optional slow-motion effect must be configurable.
+
+Avoid implementing all 50 before the core combat and first five weapons are stable.
+
+16. COMBAT, AIMING AND WEAPON HANDLING
+
+16.1 Combat
+
+Melee combat, firearms, reloading, recoil, hit detection, damage calculation, enemy AI, death and respawn.
+
+Use clear damage feedback and appropriate character reactions.
+
+Ensure combat does not break mission state, save data or AI navigation.
+
+16.2 Aim modes
+
+Stable crosshair and consistent aim position; no random camera snapping, jitter or unnecessary target switching.
+
+Line-of-sight validation, obstruction detection, maximum assistance angle, acquisition distance, sensitivity and dead-zone settings.
+
+Manual camera input always takes priority. Aim assistance must not work through walls or solid obstacles.
+
+Weapon-specific recoil profiles, smooth recoil recovery and distinct handling based on weapon weight and movement state.
+
+Use Animator layers, Avatar Masks, IK and animation events where appropriate.
+
+17. BANKS AND HEIST MISSIONS
+
+Create fictional banks: Metropolis Central Bank, Downtown Commercial Bank, Green Valley Regional Bank, Coastal International Bank and Aetheria National Bank.
+
+Each bank includes architecture, interior, teller counters, customers, security NPCs, manager, vault, functional doors and mission interaction points.
+
+Create the named story missions: THE FIRST JOB, THE BIG SCORE, THE DON and THE FINAL HEIST.
+
+Each mission needs objectives, dialogue, checkpoints, police response, escape conditions, rewards and failure conditions.
+
+Bank missions are fictional game scenarios. All interactions must be implemented as game mechanics, not real-world instructions.
+
+18. STORY MODE — BLOOD OF THE EMPIRE
+
+Create at least 35 main missions and 50 side missions as long-term content targets. Do not write all missions as empty titles: each implemented mission must have a playable objective flow, dialogue, triggers, checkpoints, success/failure conditions and rewards.
+
+Chapter 1 — The Return
+
+Homecoming
+
+Old Neighborhood
+
+A Father's Photograph
+
+Unexpected Visitors
+
+The First Debt
+
+Chapter 2 — The Family
+
+The Invitation
+
+Family Dinner
+
+An Old Friend
+
+The Wrong Decision
+
+Blood and Loyalty
+
+Chapter 3 — Rise of the Underworld
+
+The Business Deal
+
+The Missing Shipment
+
+A Dangerous Alliance
+
+The Rival Family
+
+The Price of Loyalty
+
+Chapter 4 — The Big Heist
+
+The Preparation
+
+The Crew
+
+The Big Score
+
+The Escape
+
+The Aftermath
+
+Chapter 5 — Betrayal
+
+A Hidden Message
+
+The Informant
+
+Broken Trust
+
+The Family Secret
+
+Blood on the Streets
+
+Chapter 6 — Gang War
+
+The Rival Don
+
+City Under Pressure
+
+The Last Alliance
+
+The Betrayal
+
+War for New Haven
+
+Chapter 7 — The Truth
+
+The Old Files
+
+A Father's Past
+
+The Hidden Enemy
+
+The Final Conversation
+
+The Truth Hurts
+
+18.1 Endings
+
+The New Don
+
+The Clean Empire
+
+The Fall
+
+The Last Sacrifice
+
+The Secret Ending
+
+Player decisions must influence relationships, mission availability and endings. Persist critical choices and ensure they are not overwritten by unrelated save operations.
+
+19. SIDE ACTIVITIES, ECONOMY AND MAFIA EMPIRE
+
+Mission categories: main story, side missions, mafia missions, Don missions, bank heists, vehicle missions, survival missions, police escape, hunting, delivery, rescue, character missions and random events.
+
+Every mission requires a start trigger, objectives, checkpoints, progress tracking, success/failure conditions, rewards, notifications and persistent saving.
+
+Mission failure must not end the entire open-world game.
+
+Implement crew recruitment, character relationships, safehouses, property ownership, restaurants, garages, hotels, nightclubs, legal businesses, territory reputation, rival gangs, trading, vehicle dealerships, repair services and business income.
+
+Create gang districts with influence, local businesses, random events and mission opportunities.
+
+Economy values and rewards must be balanced through configurable data rather than hard-coded scattered values.
+
+20. WORLD TIME, DAY/NIGHT, TIME ZONES AND CALENDAR
+
+Implement a continuous synchronized world simulation, not a simple day/night toggle. Use a centralized WorldTimeManager and one authoritative world clock.
+
+20.1 Default time progression
+
+At the default setting, one full 24-hour in-game day takes 48 real minutes. Changing speed must not cause sudden clock jumps.
+
+20.2 Period labels
+
+Continuous sun movement and smooth lighting transitions; sunrise/sunset based on configured fictional world coordinates and date.
+
+Natural golden hour, noon lighting, changing shadows, moonlight, optional moon phases, stars and cloud-dependent sunlight.
+
+Use UTC as internal clock basis; default all Aetheria regions to UTC+0. Region-specific offsets remain configurable but must not create arbitrary time differences.
+
+Optional daylight saving support. Persist world date, time, multiplier and timezone configuration.
+
+Create a calendar with days, weeks, months, years, weekdays and four configurable seasons: Spring, Summer, Autumn and Winter.
+
+Spring: fresh vegetation, moderate temperature and occasional rain. Summer: stronger sun, higher temperature and drier conditions. Autumn: falling leaves and cooler weather. Winter: snow in Frost Mountains, colder conditions and seasonal environmental changes.
+
+Seasons may influence weather, wildlife, vegetation and survival.
+
+20.3 Sleep system
+
+Sleep in owned houses, safehouses, sleeping bags and shelters.
+
+Choose a wake-up time and advance the world clock.
+
+Recover energy and stamina while accounting for temperature and survival status.
+
+Block sleep during active combat and restricted missions.
+
+20.4 World clock HUD
+
+Show in-game time, 12/24-hour format, weekday, date, season, region, timezone/UTC offset, weather and temperature.
+
+Keep the display minimal, readable, responsive and non-obstructive. Include detailed clock information in pause menu and world map.
+
+20.5 Required scripts
+
+WorldTimeManager.cs
+
+WorldTimeZoneManager.cs
+
+WorldCalendarManager.cs
+
+SunMoonController.cs
+
+DayNightLightingController.cs
+
+WeatherTimeIntegration.cs
+
+NPCScheduleManager.cs
+
+SleepSystem.cs
+
+WorldClockUI.cs
+
+TimeSaveData.cs
+
+21. WEATHER AND ENVIRONMENT SIMULATION
+
+Weather states: sunny, cloudy, light rain, heavy rain, thunderstorms, fog, snowfall, wind and morning mist.
+
+Weather affects sunlight, sky, ambient lighting, visibility, temperature, NPC behavior, traffic, wildlife, wet surfaces and environmental sounds.
+
+Implement rain puddles, wet asphalt, mud, dust, fog, wind-reactive vegetation, water flow, rivers, waves and underwater visibility where practical.
+
+Transitions must be smooth and deterministic enough for save/load consistency.
+
+Avoid expensive real-time effects on low-end devices; use scalable effects and baked alternatives.
+
+22. SOUND, MUSIC, DIALOGUE AND CINEMATICS
+
+3D spatial audio for footsteps, rain, wind, water, birds, animals, engines, breathing, combat, UI, dialogue and original music.
+
+Surface-specific footsteps: concrete, grass, mud, sand and snow.
+
+Vehicle engine idle/acceleration, gears, brakes, tires, collision, horn and interior/exterior perspectives.
+
+Weapon firing, reload, magazine handling, equip/unequip and mechanical handling sounds; distinct indoor/outdoor acoustic treatment.
+
+Distance attenuation, directionality, occlusion, obstruction and suitable reverb for rooms, tunnels, forests and open areas.
+
+Cinematics need camera angles, character/facial animation, lip sync, dialogue, subtitles, music, skip option and smooth transitions.
+
+Use Unity AudioSource, AudioMixer and mobile-appropriate audio voice limits.
+
+23. UI/UX — ORIGINAL CINEMATIC OPEN-WORLD INTERFACE
+
+The final direction is a minimal cinematic open-world HUD inspired by the design philosophy of premium open-world games. Do not use a permanent Free Fire/PUBG-style battle-royale HUD. Create an original design; do not copy GTA 5 assets or exact layouts.
+
+23.1 Gameplay HUD
+
+Bottom-left: compact circular minimap, player position, GPS route and nearby important locations; health and armor indicators adjacent where appropriate.
+
+Top-right: current money, selected weapon icon and ammunition; wanted level only when active.
+
+Mission title and objective appear through restrained cinematic notifications.
+
+Show contextual prompts only when near usable objects: enter vehicle, open door, talk to NPC, purchase item, start mission or pick up object.
+
+Movement joystick may be subtle. Camera uses right-side touch area. Aim/fire controls appear when relevant; driving controls appear only inside a vehicle.
+
+23.2 Touch customization
+
+Customizable control layouts, sensitivity, opacity, position and button size.
+
+Haptic feedback where supported.
+
+Landscape aspect support: 16:9, 18:9, 19.5:9 and 20:9.
+
+Respect Android safe areas and avoid overlapping touch zones.
+
+Do not leave unnecessary action buttons permanently visible.
+
+23.3 Pause menu
+
+Full-screen cinematic pause menu with tabs: Map, Game, Missions, Stats, Character, Inventory, Vehicles, Properties and Settings.
+
+Map tab receives the largest visual area. Navigation is tab-based, responsive and touch-friendly.
+
+Include New Game, Continue, Settings, Graphics, Controls and Credits in the main menu.
+
+23.4 Smartphone
+
+Alexander Reed has a functional in-game smartphone with Contacts, Calls, Messages, GPS, Camera, Internet (fictional in-game interface), Bank, Calendar, Weather and Mission Notifications.
+
+Phone apps must connect to actual gameplay systems and use smooth open/close animations.
+
+Do not imply real internet connectivity unless a real online service is implemented.
+
+23.5 Vehicle interface
+
+Minimal speedometer, current gear where applicable, fuel, vehicle damage and GPS route.
+
+Driving controls appear only while driving. Support camera switching where implemented.
+
+Avoid obstructing the driving view.
+
+23.6 Character menu and weapon wheel
+
+Character interface: appearance, clothing, equipment, skills, reputation, money, relationships, progression and statistics.
+
+Original radial weapon wheel with categories, icons, weapon names, ammo and selected highlight; optional slow-motion effect.
+
+Character switching interface remains locked until story progression unlocks another playable character.
+
+23.7 UI technical implementation
+
+Use Unity Input System and responsive Canvas UI.
+
+Required controllers: UIManager, GameplayHUDController, PauseMenuController, WorldMapController, SmartphoneController, WeaponWheelController, VehicleHUDController, MissionNotificationController, ContextualInteractionUI and SettingsController.
+
+Use modular UI prefabs, event-driven updates, responsive anchors, safe-area handling and real data bindings.
+
+Every button must perform a real action; no decorative fake controls.
+
+24. CHARACTER PROFILE — COMPLETE PLAYER RECORD
+
+Create a dedicated Character Profile system accessible from the pause menu. It must be connected to persistent game data, not a static presentation screen.
+
+Identity: character name, portrait/render, current playable character, story chapter and unlock status.
+
+Appearance: face, hair, beard, clothing, shoes, accessories and equipped outfit.
+
+Core statistics: health, stamina, survival condition and relevant progression values.
+
+Skills: configurable skill categories and progression levels; define actual gameplay effects before exposing a skill as functional.
+
+Combat statistics: weapon usage, accuracy or other measured statistics only when tracked reliably.
+
+Movement/survival statistics: distance travelled, time played, survival activity and other measurable counters.
+
+Economy: current cash, bank balance if implemented, legal business income and expenses.
+
+Assets: owned vehicles, vehicle condition, garages, properties, safehouses and businesses.
+
+Reputation: city/region reputation, faction standing, wanted status and gang/mafia influence.
+
+Relationships: important characters, relationship state and consequences of player choices.
+
+Story progress: chapter, completed missions, active mission, side-mission progress, decisions and ending route.
+
+Profile data must update from gameplay events and save/load correctly. Do not display fabricated values or progress.
+
+25. SAVE, LOAD AND OFFLINE SUPPORT
+
+Save player position, inventory, health, survival statistics, currency, vehicles and condition, mission progress, relationships, discovered locations, buildings, property, world changes and mafia progress.
+
+Also save world date/time, time multiplier, season, timezone configuration, weather state and relevant NPC schedule state.
+
+Support multiple save slots, autosave, manual save, versioning, validation and corruption recovery.
+
+Use safe write patterns and backup/rollback where practical. Never overwrite a valid save with malformed data.
+
+Core single-player gameplay must work offline. Clearly label any optional online-only feature and provide graceful behavior without a connection.
+
+Test save/load across scene transitions, death/respawn, mission completion, vehicle use and application restart.
+
+26. SOFTWARE ARCHITECTURE AND PROJECT STRUCTURE
+
+Use modular C# architecture, ScriptableObjects for data, events/interfaces for communication, dependency injection only where useful, Addressables for scalable content, object pooling and asynchronous loading. Avoid monolithic managers and duplicate sources of truth.
+
+Assets/
+  Art/
+  Characters/
+  Vehicles/
+  Environment/
+  Animals/
+  Props/
+  Audio/
+  Materials/
+  Prefabs/
+  Scenes/
+  Scripts/
+    Core/
+    Player/
+    Camera/
+    Vehicles/
+    Survival/
+    Inventory/
+    Crafting/
+    Building/
+    AI/
+    Traffic/
+    Wildlife/
+    Combat/
+    Weapons/
+    Missions/
+    Mafia/
+    World/
+    Map/
+    Weather/
+    Economy/
+    UI/
+    SaveSystem/
+    Settings/
+  ScriptableObjects/
+  Tests/
+  AddressableAssetsData/
+Documentation/
+  ProjectManifest
+  FeatureStatus
+  TestLog
+  KnownIssues
+  ChangeLog
+
+Use clear namespaces and naming conventions. One class per appropriately named file unless a justified exception exists.
+
+Avoid unnecessary Update() loops; use events, timers/coroutines or centralized tick systems where appropriate.
+
+Keep data definitions separate from runtime controllers.
+
+Use deterministic IDs for persistent world objects and mission state.
+
+Document package versions and API assumptions. Never invent a Unity package API.
+
+27. ANDROID PERFORMANCE AND DEVICE SCALABILITY
+
+Use world streaming, frustum and occlusion culling, LOD, GPU instancing, texture compression, efficient physics, AI update throttling, adaptive resolution, memory management, shader optimization, thermal awareness and audio streaming.
+
+Use Low, Medium and High profiles with documented differences in shadows, resolution, effects, draw distance, NPC density and traffic density.
+
+Limit real-time shadow distance and dynamic lights; prefer baked lighting where possible.
+
+Simplify distant NPC, traffic and wildlife simulation. Pool frequently spawned objects.
+
+Avoid unnecessary garbage collection, allocations and per-frame calculations.
+
+Profile CPU, GPU, RAM, battery/thermal behavior and frame pacing on actual Android hardware.
+
+The target is stable 30 FPS on supported devices, not an unconditional guarantee.
+
+28. TESTING, QUALITY ASSURANCE AND SECURITY
+
+Use unit tests for data and core logic where practical; integration tests for mission, inventory, save/load and world systems.
+
+Test null references, scene loading, resource cleanup, save validation, invalid states and interrupted application lifecycle.
+
+Maintain a test matrix across supported Android aspect ratios, graphics profiles and input methods.
+
+Test movement, turning, camera collision, aiming, recoil, vehicle physics, traffic, AI, weather, day/night, UI interactions and performance.
+
+Use crash diagnostics and structured logs without exposing private user data.
+
+Never expose secret API keys in client code. Use a secure backend for any future online services.
+
+Record each feature as Not Started, In Progress, Implemented, Tested or Blocked. 'Implemented' and 'Tested' are not interchangeable.
+
+29. DEVELOPMENT PHASES — REQUIRED ORDER
+
+Complete and test the acceptance criteria for each phase before starting the next. Dependencies may be developed in parallel only when they do not destabilize the core build.
+
+30. FIRST PLAYABLE BUILD — ACCEPTANCE CRITERIA
+
+The first playable build must be a compact but complete region, not an unfinished huge map.
+
+One village, one forest, one river and connected roads.
+
+A playable human character with third-person camera.
+
+Android touch controls with walking, running and camera movement.
+
+One drivable car with enter/exit and basic physics.
+
+One functional NPC with at least one interaction.
+
+One animal with basic behavior.
+
+Hunger and thirst systems.
+
+Inventory and collectible resources.
+
+One playable survival mission with objectives and completion/failure handling.
+
+Minimap and basic map marker.
+
+Save/load and pause menu.
+
+Realistic but mobile-scaled lighting.
+
+A working Android build installed and tested on a real supported device.
+
+A first playable build is accepted only when these features operate together in one build and survive a save/reload test. A scene containing disconnected demos does not satisfy this milestone.
+
+31. GOOGLE AI STUDIO / AI CODING WORKFLOW
+
+Use Google AI Studio as an AI coding assistant and specification workspace. It is not Unity Editor, a compiler, an Android device or a build server by itself. It cannot be assumed to create, run, compile or test a Unity project unless those capabilities are actually connected.
+
+For each task or phase, the AI assistant must:
+
+Restate the phase goal and acceptance criteria.
+
+Inspect relevant existing files and project manifest before changing code.
+
+List dependencies, Unity packages and version assumptions.
+
+Generate complete C# files with exact project paths.
+
+Explain required GameObject hierarchy and component attachment.
+
+Provide Inspector values and ScriptableObject setup.
+
+Explain scene integration, prefabs, assets and input bindings.
+
+Explain how to compile and test in Unity Editor.
+
+Request actual compiler logs or device test results when errors occur.
+
+Fix errors without deleting or replacing unrelated working systems.
+
+Update project manifest, feature status, test log and documentation.
+
+Clearly label any unimplemented part, asset placeholder or unverified behavior.
+
+31.1 Code delivery format
+
+File path
+
+Purpose and dependencies
+
+Complete source code
+
+Unity setup instructions
+
+Inspector configuration
+
+Test steps and expected result
+
+Known limitations
+
+31.2 No false completion claims
+
+Never say 'APK ready' unless an APK file has actually been built.
+
+Never say 'tested on Android' unless a physical/emulated device test has been performed.
+
+Never say 'fully implemented' if the feature is a mockup, placeholder or disconnected component.
+
+If output is too long, continue in numbered parts and maintain a file checklist.
+
+32. PROJECT MILESTONES AND DEFINITION OF DONE
+
+A feature is Done only when its implementation, integration, tests, performance impact and documentation are all recorded. The project is release-ready only after the Android build installs, launches, saves/loads, and passes the release test matrix.
+
+33. RELEASE CHECKLIST
+
+Android ARM64 build configuration verified.
+
+Application installs, launches, pauses, resumes and exits cleanly.
+
+Touch input and UI safe areas verified across target aspect ratios.
+
+No critical compilation errors, crash loops or blocking save corruption defects.
+
+First playable region acceptance criteria passed.
+
+Save/load and offline behavior verified.
+
+Performance measured on named test devices and graphics profiles.
+
+Memory use and thermal behavior reviewed during extended play.
+
+All third-party assets and packages have valid licenses.
+
+Credits, settings, accessibility/readability and user-facing error messages reviewed.
+
+Known issues and minimum device requirements documented.
+
+34. FINAL MASTER DIRECTIVE
+
+Build LAST FRONTIER as a genuine, playable 3D open-world Android game in Unity 6 LTS and C#. The long-term vision includes AETHERIA's five regions, realistic characters, vehicles, buildings, civilian and police AI, survival, hunting, fishing, crafting, combat, 50 fictional weapons, bank heists, a mafia story with at least 35 main missions and 50 side missions, five endings, economy, day/night, weather, seasons, map/GPS, smartphone, character profile, save/load and cinematic mobile UI.
+
+However, do not attempt to build every system at once. Start with the first playable region and implement each feature in the defined order. Keep the project compiling, preserve working functionality, measure performance on Android and report truthfully what is implemented, tested, incomplete or blocked.
+
+PRIORITY: PLAYABILITY, SYSTEM INTEGRATION AND RELIABLE ANDROID PERFORMANCE OVER GRAPHICAL PERFECTION.
+
+
+TABLE 1
+Document purpose | Scope
+Main project specification | Consolidated and corrected master source for planning and building LAST FRONTIER.
+Target engine | Unity 6 LTS, C#, Universal Render Pipeline (URP), Android ARM64.
+Development principle | Build a small, complete, tested playable game first; expand in controlled phases.
+Source handling | Preserves the original concept and feature set while resolving duplication, conflicts and unclear implementation order.
+
+TABLE 2
+Setting | Specification
+Project | LAST FRONTIER
+World | AETHERIA
+Engine | Unity 6 LTS
+Language | C#
+Rendering | Universal Render Pipeline (URP)
+Platform | Android; ARM64
+Camera | Third-person, over-the-shoulder; optional first-person view where practical
+Orientation | Landscape
+Input | Unity Input System with touchscreen controls
+Genre | Open-world adventure + survival + mafia crime drama
+Visual target | Cinematic, realistic PBR presentation, scaled for mobile
+Audio | 3D spatial audio
+Frame-rate goal | Stable 30 FPS target on supported mid-range devices; 60 FPS on capable devices
+Graphics profiles | Low, Medium and High
+
+TABLE 3
+Inputs | Output
+Wood + Stone | Basic Axe
+Wood + Fiber | Shelter Materials
+Raw Meat + Fire | Cooked Meat
+Dirty Water + Purification | Clean Water
+
+TABLE 4
+Wanted level | Fictional response
+0 | No police attention
+1 | Investigation
+2 | Active pursuit
+3 | Multiple police vehicles
+4 | Coordinated search
+5 | Maximum fictional police response
+
+TABLE 5
+Mode | Behavior
+Free Aim | Fully manual camera and weapon aiming; no automatic target tracking.
+Assisted Aim | Subtle configurable assistance near valid visible targets; default mode.
+Lock-on Aim | Optional target selection and smooth tracking; releases when target is hidden, invalid or unavailable.
+
+TABLE 6
+Preset | Time conversion
+Slow | 1 real minute = 10 in-game minutes
+Realistic (default) | 1 real minute = 30 in-game minutes
+Fast | 1 real minute = 60 in-game minutes
+Custom | User-defined multiplier
+
+TABLE 7
+In-game time | Period
+00:00–04:59 | Deep Night
+05:00–05:59 | Pre-Dawn
+06:00–07:59 | Sunrise / Early Morning
+08:00–11:59 | Morning
+12:00–14:59 | Noon
+15:00–16:59 | Afternoon
+17:00–18:59 | Golden Hour / Sunset
+19:00–21:59 | Evening
+22:00–23:59 | Late Night
+
+TABLE 8
+Phase | Deliverable
+Phase 1 — Foundation | Unity project setup, URP, packages, Android configuration, folder architecture, input and project manifest.
+Phase 2 — Player Core | Alexander Reed placeholder-to-final character pipeline, third-person camera, movement, rotation, animation and touch controls.
+Phase 3 — First Region | One village, forest, river, terrain, roads, lighting and a small navigable environment.
+Phase 4 — Map and Streaming | World cells, scene streaming, map, GPS, minimap and discovery.
+Phase 5 — Vehicle Core | One drivable car, physics, camera, enter/exit, damage, fuel and garage baseline.
+Phase 6 — Survival Core | Health, hunger, thirst, stamina, inventory, resources, crafting and one shelter.
+Phase 7 — Living World | One functional NPC, basic civilian schedules, one animal, traffic prototype and police prototype.
+Phase 8 — Combat Prototype | Combat loop and first five complete weapons, aim modes, weapon wheel and spatial audio.
+Phase 9 — Mission Framework | Dialogue, objectives, checkpoints, rewards, failure/retry and first playable story/survival missions.
+Phase 10 — Story and Economy | Bank/heist missions, mafia story, relationships, properties, businesses and territory systems.
+Phase 11 — Expansion | Remaining regions, vehicles, weapons, side missions, wildlife and world activities.
+Phase 12 — Time and Weather | Full day/night, clock, calendar, seasons, weather, NPC schedules and sleep integration.
+Phase 13 — UI and Profile | Cinematic HUD, pause menu, map, phone, character profile, vehicle UI and settings.
+Phase 14 — Polish and Release | Visual/audio polish, optimization, QA, Android build, install testing and release checklist.
+
+TABLE 9
+Status | Meaning
+Not Started | No implementation work completed.
+In Progress | Some code/assets exist but acceptance criteria are not met.
+Implemented | Feature code and required connections exist; testing remains.
+Tested | Acceptance tests passed in the stated environment.
+Blocked | A dependency, missing asset, tool limitation or reproducible defect prevents completion.

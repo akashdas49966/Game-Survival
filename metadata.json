@@ -1,0 +1,6 @@
+{
+  "name": "LAST FRONTIER",
+  "description": "Aetheria 3D Open-World Adventure, Survival & Mafia Crime Drama vertical slice featuring Alexander Reed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
